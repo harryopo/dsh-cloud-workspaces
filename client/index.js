@@ -971,12 +971,11 @@ window.__ModuleLoader__.load({
       const crumbs = []
       const segs = pathSegments(path)
       const showSegs = segs.slice(-4) // 长路径只显示末 4 段
-      if (segs.length > showSegs.length) crumbs.push(h('span', { key: 'ellipsis', className: 'dri-crumbSep' }, '…'))
+      const hiddenCount = segs.length - showSegs.length
+      if (hiddenCount > 0) crumbs.push(h('span', { key: 'ellipsis', className: 'dri-crumbSep' }, '…'))
       crumbs.push(h('button', { key: 'root', type: 'button', className: 'dri-crumb', onClick: () => { void browseTo(hostId, '/') } }, '/'))
-      let acc = ''
       showSegs.forEach((seg, i) => {
-        acc = acc + '/' + seg
-        const target = acc
+        const target = '/' + segs.slice(0, hiddenCount + i + 1).join('/')
         crumbs.push(h('span', { key: 'sep' + i, className: 'dri-crumbSep' }, '›'))
         crumbs.push(h('button', {
           key: 'seg' + i,
