@@ -2,6 +2,11 @@
 
 All notable changes to `dsh-cloud-workspaces` are documented here.
 
+## [Unreleased]
+
+### Fixed
+- In the workspace picker, clicking a breadcrumb in a deep directory now opens the full path shown in its tooltip, including the hidden parent directories.
+
 ## [0.4.0] — 2026-11-07
 
 ### Breaking

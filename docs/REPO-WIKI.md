@@ -61,7 +61,7 @@
 | `typert.ts` | 9 端点（listHosts/saveHost/deleteHost/testConnection/listRemoteDir/mkdirRemote/removeRemote/createPlaceholder/listPlaceholders）；主机元数据与口令唯一权威=0600 store；createPlaceholder 后台注册 workspaceRegistry（5s 超时不阻塞） | engine/legacy-import/workspace/jsonsafe |
 | `legacy-import.ts` | 首次启动 store 为空时，用 js-yaml 读 `settings.yaml` 的 `dsh-remote-ide-hosts:` 段导入主机（best-effort，不改写用户文件） | js-yaml/store |
 | `tools.ts` | 全局 `ssh_list/ssh_exec/ssh_ls/ssh_read/ssh_write/ssh_workspace/ssh_tunnel`（resolveAlias：显式 alias 优先，回退 activeAlias）；`ssh_tunnel` 提供本地端口转发的 start/stop/list | ssh-service/workspace/jsonsafe |
-| `client/index.js` | 设置卡 SshHostsSection + WorkspacePicker（双栏工作台：左栏本机/最近/主机，右栏面包屑/可编辑路径/空错态/新建/使用此目录，onPicked 官方收养）；typert 描述符镜像（codec 必须带 `create()`）；withTimeout/safeCall/slugId/seq 守卫 | 官方 slots/remote/uiWorkspace |
+| `client/index.js` | 设置卡 SshHostsSection + WorkspacePicker（双栏工作台：左栏本机/最近/主机，右栏面包屑（仅显示末 4 段，悬停提示和点击目标保留完整路径）/可编辑路径/空错态/新建/使用此目录，onPicked 官方收养）；typert 描述符镜像（codec 必须带 `create()`）；withTimeout/safeCall/slugId/seq 守卫 | 官方 slots/remote/uiWorkspace |
 | `jsonsafe.ts` / `debug-log.ts` | 边界净化 / 文件诊断（跨边界输出必过 jsonSafe；scope.logger 不落盘） | — |
 
 ```mermaid
